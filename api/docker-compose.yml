@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      - API_TOKEN=${API_TOKEN:-CAMBIA_ESTE_TOKEN}
+      - DATA_DIR=/data/top20
+      - PORT=5001
+    volumes:
+      - top20_data:/data/top20
+
+volumes:
+  top20_data:
